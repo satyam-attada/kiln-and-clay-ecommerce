@@ -675,3 +675,34 @@ img, svg { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Product photography and responsive refinements */
+.swatch { overflow:hidden; aspect-ratio:1; }
+.product-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .35s ease; }
+.product-card:hover .product-photo { transform:scale(1.035); }
+.stamp { position:relative; z-index:1; }
+.hero-photo { overflow:hidden; border-radius:12px; background:#e8d4bb; color:#2b2620; }
+.hero-photo img { display:block; width:100%; height:auto; }
+.hero-photo span { display:block; padding:16px; text-align:center; font-family:var(--font-mono); font-size:.8rem; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.view-piece { border-top:1px solid var(--line); margin-top:8px; padding-top:10px; font-size:.8rem; font-weight:600; }
+.mini-swatch { overflow:hidden; flex-shrink:0; }
+.mini-swatch img { width:100%; height:100%; object-fit:cover; display:block; }
+.cart-scroll { overflow-x:auto; }
+.catalog { scroll-margin-top:110px; }
+@media(max-width:600px) {
+ .wrap { padding-left:16px; padding-right:16px; }
+ .site-header .wrap { padding-top:12px; padding-bottom:12px; gap:10px; }
+ .brand { font-size:1.2rem; } .brand small { font-size:.5rem; }
+ .hero .wrap { padding-top:36px; padding-bottom:36px; gap:24px; }
+ .hero h1 { font-size:2.25rem; }
+ .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+ .product-body { padding:10px; } .product-name { font-size:1rem; }
+ .product-footer { flex-wrap:wrap; gap:4px; }
+ .swatch { padding:6px; } .stamp { font-size:.55rem; }
+ .site-footer .wrap { flex-direction:column; gap:8px; }
+ .cart-table { min-width:520px; }
+}
+@media(prefers-reduced-motion:reduce) { .product-photo { transition:none; } }
+
+.catalog-tools{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}.catalog-tools input,.catalog-tools select{padding:12px;border:1px solid #b8ae9e;border-radius:4px;background:#faf7ef;color:#2b2620;font:inherit}.catalog-tools input{flex:1;min-width:180px}.catalog-tools select{max-width:100%}

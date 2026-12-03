@@ -5,6 +5,7 @@
 <div class="wrap product-detail">
   <div>
     <div class="swatch" style="background: {{ product['glaze_hex'] }};">
+        <img class="product-photo" src="{{ url_for('static', filename='images/product-' ~ product['id'] ~ '.webp') }}" alt="{{ product['name'] }}" loading="lazy" width="348" height="348">
       <span class="stamp">Firing {{ product['batch_no'] }} &middot; No. {{ product['piece_no'] }}</span>
     </div>
   </div>
@@ -37,6 +38,7 @@
   {% for r in related %}
   <a class="product-card" href="{{ url_for('product_detail', product_id=r['id']) }}">
     <div class="swatch" style="background: {{ r['glaze_hex'] }};">
+        <img class="product-photo" src="{{ url_for('static', filename='images/product-' ~ r['id'] ~ '.webp') }}" alt="{{ r['name'] }}" loading="lazy" width="348" height="348">
       <span class="stamp">Firing {{ r['batch_no'] }} &middot; No. {{ r['piece_no'] }}</span>
     </div>
     <div class="product-body">

@@ -5,25 +5,13 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="hero-eyebrow">Firing Log — Batch 16 now in the shop</p>
+      <p class="hero-eyebrow">Firing Log — New glaze editions now in the shop</p>
       <h1>Stoneware thrown in small batches, glazed by hand.</h1>
       <p>Every piece is numbered to the kiln firing it came from. No two glaze pools land the same way twice &mdash; that's the point.</p>
-      <a href="#catalog" class="btn btn-primary">Browse the catalog</a>
-      <a href="{{ url_for('cart_view') }}" class="btn btn-ghost" style="margin-left: 10px;">View cart</a>
+      <div class="hero-actions"><a href="#catalog" class="btn btn-primary">Browse the catalog</a>
+      <a href="{{ url_for('cart_view') }}" class="btn btn-ghost">View cart</a></div>
     </div>
-    <div class="kiln-log">
-      <div class="kiln-log-title">
-        <span>Kiln temp / firing 16</span>
-        <span>Cone 6</span>
-      </div>
-      <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
-        <polyline points="0,120 40,110 70,60 110,30 150,20 190,22 230,40 260,80 300,100 320,105"
-          fill="none" stroke="#C08A3E" stroke-width="2.5"/>
-        <line x1="0" y1="130" x2="320" y2="130" stroke="rgba(232,226,212,0.25)" stroke-width="1"/>
-        <line x1="0" y1="90" x2="320" y2="90" stroke="rgba(232,226,212,0.12)" stroke-width="1"/>
-        <line x1="0" y1="50" x2="320" y2="50" stroke="rgba(232,226,212,0.12)" stroke-width="1"/>
-      </svg>
-    </div>
+    <div class="hero-photo"><img src="{{ url_for('static', filename='images/hero.webp') }}" alt="Handmade stoneware collection" width="1050" height="350"><span>Small batches. Timeless pieces.</span></div>
   </div>
 </section>
 
@@ -31,7 +19,7 @@
   <div class="wrap">
     <a href="{{ url_for('index') }}" class="pill {% if not active_category %}active{% endif %}">All pieces</a>
     {% for cat in categories %}
-      <a href="{{ url_for('index', category=cat) }}" class="pill {% if active_category == cat %}active{% endif %}">{{ cat }}</a>
+      <a href="{{ url_for('index', category=cat, q=q, sort=sort) }}" class="pill {% if active_category == cat %}active{% endif %}">{{ cat }}</a>
     {% endfor %}
   </div>
 </div>
@@ -42,11 +30,18 @@
     <span>{{ products|length }} piece{{ 's' if products|length != 1 else '' }}</span>
   </div>
 
+  <form class="catalog-tools" method="get" action="{{ url_for('index') }}#catalog">
+    {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+    <input type="search" name="q" value="{{ q }}" placeholder="Search pottery, glaze or category" aria-label="Search products">
+    <select name="sort" aria-label="Sort products">{% for key, label in [('newest','Newest'),('price_low','Price: low to high'),('price_high','Price: high to low'),('name','Name A–Z')] %}<option value="{{ key }}" {% if sort == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    <button class="btn btn-dark" type="submit">Apply</button>
+  </form>
   {% if products %}
   <div class="product-grid">
     {% for p in products %}
     <a class="product-card" href="{{ url_for('product_detail', product_id=p['id']) }}">
       <div class="swatch" style="background: {{ p['glaze_hex'] }};">
+        <img class="product-photo" src="{{ url_for('static', filename='images/product-' ~ p['id'] ~ '.webp') }}" alt="{{ p['name'] }}" loading="lazy" width="348" height="348">
         <span class="stamp">Firing {{ p['batch_no'] }} &middot; No. {{ p['piece_no'] }}</span>
       </div>
       <div class="product-body">
@@ -63,6 +58,7 @@
             <span class="stock-note">In stock</span>
           {% endif %}
         </div>
+        <span class="view-piece">View piece →</span>
       </div>
     </a>
     {% endfor %}

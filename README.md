@@ -65,3 +65,6 @@ This is a learning/demo-grade app. Before deploying it for real:
 - Product "photos" are CSS color swatches by design (keeps the repo
   dependency-free); swap the `.swatch` div in the templates for `<img>` tags
   once you have real product photography.
+
+## Expanded demo catalog
+60 items (12 original designs and 48 illustrative glaze editions), search and price/name sorting. Images of editions are digitally tinted illustrations, not photographs of actual inventory. Existing database IDs and stock are retained; missing catalog IDs are inserted on startup. Demo only; do not enter real personal or payment details.

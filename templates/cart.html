@@ -9,7 +9,7 @@
 <div class="wrap cart-page">
   {% if items %}
   <form method="post" action="{{ url_for('cart_update') }}">
-    <table class="cart-table">
+    <div class="cart-scroll"><table class="cart-table">
       <thead>
         <tr>
           <th>Piece</th>
@@ -24,7 +24,7 @@
         <tr>
           <td>
             <div class="cart-item-info">
-              <div class="mini-swatch" style="background: {{ item['product']['glaze_hex'] }};"></div>
+              <div class="mini-swatch" style="background: {{ item['product']['glaze_hex'] }};"><img src="{{ url_for('static', filename='images/product-' ~ item['product']['id'] ~ '.webp') }}" alt="" width="64" height="64"></div>
               <div>
                 <div class="cart-item-name">{{ item['product']['name'] }}</div>
                 <div class="cart-item-glaze">{{ item['product']['glaze'] }}</div>
@@ -42,7 +42,7 @@
         </tr>
         {% endfor %}
       </tbody>
-    </table>
+    </table></div>
     <div style="margin-top: 18px;">
       <button class="btn btn-dark" type="submit">Update cart</button>
     </div>
