@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Your Cart — Kiln & Clay{% endblock %}
+
+{% block content %}
+<div class="wrap page-header">
+  <h1>Your cart</h1>
+</div>
+
+<div class="wrap cart-page">
+  {% if items %}
+  <form method="post" action="{{ url_for('cart_update') }}">
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Piece</th>
+          <th>Price</th>
+          <th>Qty</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>
+            <div class="cart-item-info">
+              <div class="mini-swatch" style="background: {{ item['product']['glaze_hex'] }};"></div>
+              <div>
+                <div class="cart-item-name">{{ item['product']['name'] }}</div>
+                <div class="cart-item-glaze">{{ item['product']['glaze'] }}</div>
+              </div>
+            </div>
+          </td>
+          <td>{{ item['product']['price_cents']|usd }}</td>
+          <td>
+            <input type="number" name="qty_{{ item['product']['id'] }}" value="{{ item['qty'] }}" min="0" max="{{ item['product']['stock'] + item['qty'] }}">
+          </td>
+          <td>{{ item['line_total_cents']|usd }}</td>
+          <td>
+            <button class="remove-btn" type="submit" formaction="{{ url_for('cart_remove', product_id=item['product']['id']) }}" formnovalidate>Remove</button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div style="margin-top: 18px;">
+      <button class="btn btn-dark" type="submit">Update cart</button>
+    </div>
+  </form>
+
+  <div class="cart-summary">
+    <div class="summary-box">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>{{ total_cents|usd }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span>Calculated at checkout</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>{{ total_cents|usd }}</span>
+      </div>
+      <a class="btn btn-primary btn-block" href="{{ url_for('checkout') }}">Checkout</a>
+    </div>
+  </div>
+
+  {% else %}
+  <div class="empty-state">
+    <h2>Your cart is empty</h2>
+    <p>Nothing thrown in yet.</p>
+    <a class="btn btn-dark" href="{{ url_for('index') }}" style="margin-top: 18px;">Back to catalog</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

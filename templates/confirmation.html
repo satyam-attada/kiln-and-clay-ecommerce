@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed — Kiln & Clay{% endblock %}
+
+{% block content %}
+<div class="wrap confirmation">
+  <div class="stamp-large">K&amp;C</div>
+  <h1>Order placed</h1>
+  <p class="order-id">Order No. {{ '%05d' % order['id'] }} &middot; {{ order['created_at'][:10] }}</p>
+
+  <div class="confirmation-details">
+    <div class="summary-row">
+      <span>Shipping to</span>
+      <span>{{ order['name'] }}</span>
+    </div>
+    <div class="summary-row">
+      <span>Address</span>
+      <span>{{ order['address'] }}, {{ order['city'] }} {{ order['postal_code'] }}</span>
+    </div>
+    <div class="summary-row">
+      <span>Email</span>
+      <span>{{ order['email'] }}</span>
+    </div>
+    <hr style="border: none; border-top: 1px solid var(--line); margin: 14px 0;">
+    {% for item in order_items %}
+    <div class="order-line">
+      <span class="oname">{{ item['product_name'] }} <span class="oqty">&times;{{ item['qty'] }}</span></span>
+      <span>{{ (item['price_cents'] * item['qty'])|usd }}</span>
+    </div>
+    {% endfor %}
+    <div class="summary-row total">
+      <span>Total</span>
+      <span>{{ order['total_cents']|usd }}</span>
+    </div>
+  </div>
+
+  <a class="btn btn-dark" href="{{ url_for('index') }}" style="margin-top: 32px;">Back to catalog</a>
+</div>
+{% endblock %}

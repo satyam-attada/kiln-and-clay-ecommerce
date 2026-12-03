@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ product['name'] }} — Kiln & Clay{% endblock %}
+
+{% block content %}
+<div class="wrap product-detail">
+  <div>
+    <div class="swatch" style="background: {{ product['glaze_hex'] }};">
+      <span class="stamp">Firing {{ product['batch_no'] }} &middot; No. {{ product['piece_no'] }}</span>
+    </div>
+  </div>
+
+  <div>
+    <p class="breadcrumb">
+      <a href="{{ url_for('index') }}">Catalog</a> /
+      <a href="{{ url_for('index', category=product['category']) }}">{{ product['category'] }}</a>
+    </p>
+    <h1>{{ product['name'] }}</h1>
+    <p class="product-meta">{{ product['glaze'] }} &middot; Firing {{ product['batch_no'] }}, piece {{ product['piece_no'] }}</p>
+    <span class="price">{{ product['price_cents']|usd }}</span>
+    <p class="product-description">{{ product['description'] }}</p>
+
+    {% if product['stock'] > 0 %}
+    <form class="qty-form" action="{{ url_for('cart_add', product_id=product['id']) }}" method="post">
+      <input class="qty-input" type="number" name="qty" value="1" min="1" max="{{ product['stock'] }}">
+      <button class="btn btn-dark" type="submit">Add to cart</button>
+    </form>
+    <p class="stock-note {% if product['stock'] <= 5 %}low{% endif %}">
+      {{ product['stock'] }} in stock from this firing
+    </p>
+    {% else %}
+    <p class="stock-note low">This piece is sold out. Check back next firing.</p>
+    {% endif %}
+  </div>
+
+  {% if related %}
+  <h3 class="related-heading">More from {{ product['category'] }}</h3>
+  {% for r in related %}
+  <a class="product-card" href="{{ url_for('product_detail', product_id=r['id']) }}">
+    <div class="swatch" style="background: {{ r['glaze_hex'] }};">
+      <span class="stamp">Firing {{ r['batch_no'] }} &middot; No. {{ r['piece_no'] }}</span>
+    </div>
+    <div class="product-body">
+      <span class="product-category">{{ r['category'] }}</span>
+      <h3 class="product-name">{{ r['name'] }}</h3>
+      <span class="product-glaze">{{ r['glaze'] }}</span>
+      <div class="product-footer">
+        <span class="price">{{ r['price_cents']|usd }}</span>
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}
